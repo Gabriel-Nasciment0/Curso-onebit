@@ -4,6 +4,9 @@ import * as AdminJSSequelize from "@adminjs/sequelize"
 
 import { adminJsResources } from "./resources"
 
+import { User } from "../models"
+import bcrypt from "bcrypt"
+
 // Registro do adapter Sequelize
 AdminJS.registerAdapter({
     Resource: AdminJSSequelize.Resource,
@@ -44,4 +47,41 @@ export const adminJs = new AdminJS({
 })
 
 // Criação das rotas do AdminJS
-export const adminJsRouter = AdminJSExpress.buildRouter(adminJs)
+export const adminJsRouter = AdminJSExpress.buildAuthenticatedRouter(
+    adminJs,
+    {
+        authenticate: async (email, password) => {
+            const user = await User.findOne({ where: { email } })
+
+            if (!user) {
+                console.log("[AUTH] Usuário não encontrado para:", email)
+                return false
+            }
+
+            if (user.role !== "admin") {
+                console.log("[AUTH] Role inválida:", user.role)
+                return false
+            }
+
+            const matched = await bcrypt.compare(password, user.password)
+            console.log(
+                "[AUTH] bcrypt.compare:",
+                matched,
+                "| hashPrefix:",
+                user.password?.slice(0, 7),
+            )
+
+            if (matched) {
+                return user
+            }
+
+            return false
+        },
+        cookiePassword: "senha-do-cookie",
+    },
+    null,
+    {
+        resave: false,
+        saveUninitialized: false,
+    },
+)
