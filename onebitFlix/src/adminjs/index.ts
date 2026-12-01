@@ -6,6 +6,7 @@ import { adminJsResources } from "./resources"
 
 import { User } from "../models"
 import bcrypt from "bcrypt"
+import { locale } from "./locale"
 
 // Registro do adapter Sequelize
 AdminJS.registerAdapter({
@@ -18,6 +19,7 @@ export const adminJs = new AdminJS({
     rootPath: "/admin",
 
     resources: adminJsResources,
+    locale: locale,
 
     branding: {
         companyName: "OneBitFlix",
