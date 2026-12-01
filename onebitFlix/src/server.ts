@@ -4,6 +4,7 @@ import { sequelize } from "./database"
 
 import { adminJs, adminJsRouter } from "./adminjs"
 
+
 const app = express()
 
 // Arquivos estáticos
