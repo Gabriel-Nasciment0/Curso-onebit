@@ -1,14 +1,15 @@
 import express from "express"
-
 import { sequelize } from "./database"
-
+import { router } from "./routes"
 import { adminJs, adminJsRouter } from "./adminjs"
-
 
 const app = express()
 
 // Arquivos estáticos
 app.use(express.static("public"))
+
+// Rotas dos controladores
+app.use(router)
 
 // Rotas do AdminJS
 app.use(adminJs.options.rootPath, adminJsRouter)
@@ -17,23 +18,21 @@ app.use(adminJs.options.rootPath, adminJsRouter)
 const PORT = process.env.PORT || 3000
 
 // Inicialização do servidor
+
 const startServer = async () => {
     try {
-        // Verifica a conexão com o PostgreSQL
         await sequelize.authenticate()
-
         console.log("Database connection successful")
 
-        // Inicia o servidor somente após conectar ao banco
-        app.listen(PORT, () => {
-            console.log(`Server started successfully at port ${PORT}`)
-
+        const server = app.listen(PORT, () => {
+            console.log(`Server running at http://localhost:${PORT}`)
             console.log(`AdminJS available at http://localhost:${PORT}/admin`)
         })
+
+        return server
     } catch (error) {
         console.error("Server initialization failed:", error)
-
-        process.exitCode = 1
+        process.exit(1)
     }
 }
 
