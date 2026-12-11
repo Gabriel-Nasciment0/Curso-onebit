@@ -4,7 +4,7 @@ import { coursesController } from "./controllers/courseController"
 import { episodesController } from "./controllers/episodesController"
 import { authController } from "./controllers/authController"
 
-import { ensureAuth } from "./middlewares/auth"
+import { ensureAuth, ensureAuthViaQuery } from "./middlewares/auth"
 const router = express.Router()
 // Categorias
 router.get("/categories", ensureAuth, categoriesController.index)
@@ -15,7 +15,7 @@ router.get("/courses/newest", coursesController.newest)
 router.get("/courses/search", ensureAuth, coursesController.search)
 router.get("/courses/:id", ensureAuth, coursesController.show)
 // Episodios
-router.get("/episodes/stream", episodesController.stream)
+router.get("/episodes/stream", ensureAuthViaQuery, episodesController.stream)
 // Autenticar
 router.post("/auth/register", authController.register)
 router.post("/auth/login", authController.login)
