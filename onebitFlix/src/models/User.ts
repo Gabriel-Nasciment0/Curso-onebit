@@ -2,7 +2,7 @@ import { sequelize } from "../database"
 import { DataTypes, Model, Optional } from "sequelize"
 import bcrypt from "bcrypt"
 
-type CheckPasswordCallback = (err: Error | undefined, isSame: boolean) => void
+type CheckPasswordCallback = (err?: Error, isSame?: boolean) => void
 export interface User {
     id: number
     firstName: string
@@ -14,14 +14,14 @@ export interface User {
     role: "admin" | "user"
 }
 
-export type UserCreationAttributes = Optional<User, "id">
+export interface UserCreationAttributes extends Optional<User, "id"> {}
 export interface UserInstance
     extends Model<User, UserCreationAttributes>, User {
     checkPassword: (password: string, callbackfn: CheckPasswordCallback) => void
 }
 
-export const User = sequelize.define<UserInstance, UserCreationAttributes>(
-    "users",
+export const User = sequelize.define<UserInstance, User>(
+    "Users",
     {
         id: {
             allowNull: false,
@@ -75,16 +75,18 @@ export const User = sequelize.define<UserInstance, UserCreationAttributes>(
         },
     },
 )
-;(User.prototype as UserInstance).checkPassword = function (
-    this: UserInstance,
+
+const UserPrototype = User.prototype as UserInstance
+
+UserPrototype.checkPassword = function (
     password: string,
     callbackfn: CheckPasswordCallback,
 ) {
     bcrypt.compare(password, this.password, (err, isSame) => {
         if (err) {
-            callbackfn(err, false)
+            callbackfn(err)
         } else {
-            callbackfn(undefined, isSame)
+            callbackfn(err, isSame)
         }
     })
 }
