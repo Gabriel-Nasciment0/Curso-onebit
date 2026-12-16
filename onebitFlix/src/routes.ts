@@ -4,6 +4,7 @@ import { coursesController } from "./controllers/courseController"
 import { episodesController } from "./controllers/episodesController"
 import { favoritesController } from "./controllers/favoritesController"
 import { authController } from "./controllers/authController"
+import { likesController } from "./controllers/likesController"
 
 import { ensureAuth, ensureAuthViaQuery } from "./middlewares/auth"
 const router = express.Router()
@@ -24,5 +25,7 @@ router.post("/auth/login", authController.login)
 router.get("/favorites", ensureAuth, favoritesController.index)
 router.post("/favorites", ensureAuth, favoritesController.save)
 router.delete("/favorites", ensureAuth, favoritesController.delete)
+//urtidas
+router.post("/likes", ensureAuth, likesController.save)
 
 export { router }
