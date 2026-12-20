@@ -26,8 +26,12 @@ router.post("/auth/login", authController.login)
 router.get("/favorites", ensureAuth, favoritesController.index)
 router.post("/favorites", ensureAuth, favoritesController.save)
 router.delete("/favorites", ensureAuth, favoritesController.delete)
-//urtidas
+// Curtidas
 router.post("/likes", ensureAuth, likesController.save)
 router.delete("/likes/:id", ensureAuth, likesController.delete)
+// Progresso
 
+router.get('/episodes/stream', ensureAuthViaQuery, episodesController.stream)
+router.get('/episodes/:id/watchTime', ensureAuth, episodesController.getWatchTime)
+router.post('/episodes/:id/watchTime', ensureAuth, episodesController.setWatchTime)
 export { router }
