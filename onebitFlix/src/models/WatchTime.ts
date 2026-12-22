@@ -5,6 +5,8 @@ export interface WatchTimeAttributes {
     seconds: number
     userId: number
     episodeId: number
+    createdAt?: Date
+    updatedAt?: Date
 }
 
 export interface WatchTimeInstance
